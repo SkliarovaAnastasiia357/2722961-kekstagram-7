@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+
 function checkLength(string, maxLength) {
   return string.length <= maxLength;
 }
@@ -21,4 +23,3 @@ const isMeetingWithinWorkday = (workStart, workEnd, meetingStart, meetingDuratio
 
   return meetingStartMinutes >= workStartMinutes && meetingEndMinutes <= workEndMinutes;
 };
-export { checkLength, isPalindrome, isMeetingWithinWorkday };
