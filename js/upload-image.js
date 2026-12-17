@@ -1,30 +1,25 @@
-// Находим картинку в форме и миниатюры эффектов
 const imagePreview = document.querySelector('.img-upload__preview img');
 const effectsPreviews = document.querySelectorAll('.effects__preview');
 
-const FILE_TYPES = ['image/jpeg', 'image/png', 'image/webp']; // Разрешённые форматы
+const FILE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
-// Возвращает true, если файл подошёл и начал загружаться, иначе false
+let currentUrl = null;
+
 const loadImage = (file) => {
-  const matches = FILE_TYPES.some((type) => file.type === type);
-
-  if (!matches) {
+  if (!FILE_TYPES.includes(file.type)) {
     return false;
   }
 
-  const reader = new FileReader();
+  if (currentUrl) {
+    URL.revokeObjectURL(currentUrl);
+  }
+  currentUrl = URL.createObjectURL(file);
 
-  reader.addEventListener('load', () => {
-    // Большое превью
-    imagePreview.src = reader.result;
-
-    // Миниатюры эффектов
-    effectsPreviews.forEach((preview) => {
-      preview.style.backgroundImage = `url(${reader.result})`;
-    });
+  imagePreview.src = currentUrl;
+  effectsPreviews.forEach((preview) => {
+    preview.style.backgroundImage = `url(${currentUrl})`;
   });
 
-  reader.readAsDataURL(file);
   return true;
 };
 
