@@ -52,13 +52,7 @@ const initFilters = (photos, renderFunction) => {
   filtersBlock.classList.remove('img-filters--inactive');
 
   // Оборачиваем обработчик клика в debounce
-  const onFilterClick = debounce((evt) => {
-    const target = evt.target;
-    if (!target.classList.contains('img-filters__button')) {return; }
-
-    changeActiveButton(target);
-
-    // Выбираем, какой фильтр применить
+  const renderByFilter = debounce((target) => {
     if (target === filterRandom) {
       applyFilter(getRandomPhotos(currentPhotos), renderFunction);
     } else if (target === filterDiscussed) {
@@ -68,8 +62,14 @@ const initFilters = (photos, renderFunction) => {
     }
   });
 
-  // Вешаем обработчик на весь блок фильтров (делегирование)
-  filtersForm.addEventListener('click', onFilterClick);
+  filtersForm.addEventListener('click', (evt) => {
+    const target = evt.target;
+    if (!target.classList.contains('img-filters__button')) {
+      return;
+    }
+    changeActiveButton(target);
+    renderByFilter(target);
+  });
 };
 
 export { initFilters };
